@@ -59,6 +59,9 @@ mace = [
     "janus-core[d3]",
     "graph-longrange==0.4.4",
 ]
+nep = [
+    "calorine == 4.1",
+]
 orb = [
     "orb-models == 0.7.0; sys_platform != 'win32' and python_version >= '3.12' and python_version < '3.13'",
 ]
