@@ -87,6 +87,7 @@ Current and planned features include:
   - GRACE
   - UMA
   - PET-MAD
+  - NEP
 - [x] Single point calculations
 - [x] Geometry optimisation
 - [x] Molecular Dynamics

@@ -78,6 +78,17 @@ To run TDEP on these files, it must be built separately, following its `installa
 Tests and tutorials that run TDEP skip these steps if it is not found on ``PATH``.
 
 
+NEP (GPUMD)
+===========
+
+Installing ``janus-core[nep]`` installs `calorine <https://calorine.materialsmodeling.org/>`_ (pinned to ``4.1``),
+which includes the ``CPUNEP`` calculator for running NEP3/NEP4 ``nep.txt`` models on CPU out of the box.
+
+To run calculations with ``device="cuda"`` (via ``GPUNEP``), a compatible ``gpumd`` executable from
+`GPUMD <https://gpumd.org/>`_ (v3.x or v4.x, matching the NEP3/NEP4 potential format supported by ``calorine`` 4.1)
+must be built separately and available on ``PATH`` (or specified via the ``CALORINE_GPUMD_COMMAND`` environment variable).
+
+
 Updating Dependencies
 =====================
 
