@@ -136,6 +136,7 @@ Architectures = Literal[
     "fairchem",
     "mace_omol",
     "mace_polar",
+    "nep",
     # Deprecated alias for "deepmd"
     "dpa3",
 ]
