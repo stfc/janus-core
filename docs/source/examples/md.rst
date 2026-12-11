@@ -89,3 +89,14 @@ A minimal example configuration file for an NPT MTK (Anisotropic) simulation usi
 An example configuration file with all parameters set for an NPT MTK (Anisotropic) simulation using ``janus md`` is:
 
 .. literalinclude:: full/npt-mtk-aniso.yml
+
+NPT MTK Masked
+==============
+
+A minimal example configuration file for an NPT MTK (Masked) simulation using ``janus md`` is:
+
+.. literalinclude:: minimal/npt-mtk-masked.yml
+
+An example configuration file with all parameters set for an NPT MTK (Masked) simulation using ``janus md`` is:
+
+.. literalinclude:: full/npt-mtk-masked.yml
