@@ -504,6 +504,54 @@ def test_ensemble_kwargs(tmp_path):
     assert np.array_equal(init_atoms.cell[2], final_atoms.cell[2])
 
 
+@pytest.mark.skipif(MTK_IMPORT_FAILED, reason="Requires updated version of ASE")
+def test_ensemble_kwargs_mtk(tmp_path):
+    """Test passing ensemble-kwargs to NPT (mtk version)."""
+    struct_path = DATA_PATH / "NaCl.cif"
+    file_prefix = tmp_path / "test" / "md"
+    final_path = tmp_path / "test" / "md-final.extxyz"
+    stats_path = tmp_path / "test" / "md-stats.dat"
+
+    ensemble_kwargs = "{'mask' : (0, 1, 0)}"
+
+    result = runner.invoke(
+        app,
+        [
+            "md",
+            "--ensemble",
+            "npt-mtk-masked",
+            "--struct",
+            struct_path,
+            "--arch",
+            "mace_mp",
+            "--file-prefix",
+            file_prefix,
+            "--steps",
+            2,
+            "--ensemble-kwargs",
+            ensemble_kwargs,
+            "--stats-every",
+            1,
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert final_path.exists()
+    assert stats_path.exists()
+
+    with open(stats_path, encoding="utf8") as stats_file:
+        lines = stats_file.readlines()
+        # Includes step 0
+        assert len(lines) == 4
+
+    init_atoms = read(struct_path)
+    final_atoms = read(final_path)
+
+    assert np.array_equal(init_atoms.cell[0], final_atoms.cell[0])
+    assert not np.array_equal(init_atoms.cell[1], final_atoms.cell[1])
+    assert np.array_equal(init_atoms.cell[2], final_atoms.cell[2])
+
+
 def test_invalid_ensemble_kwargs(tmp_path):
     """Test passing invalid key to ensemble-kwargs."""
     file_prefix = tmp_path / "npt-T300"

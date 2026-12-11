@@ -1278,6 +1278,28 @@ def test_ensemble_kwargs(tmp_path):
     assert np.array_equal(npt.dyn.mask, expected_mask)
 
 
+@pytest.mark.skipif(MTK_IMPORT_FAILED, reason="Requires updated version of ASE")
+def test_ensemble_kwargs_mtk(tmp_path):
+    """Test setting integrator kwargs (MTK)."""
+    log_file = tmp_path / "nvt.log"
+
+    single_point = SinglePoint(
+        struct=DATA_PATH / "NaCl.cif",
+        arch="mace",
+        model=MODEL_PATH,
+    )
+
+    npt = NPT_MTK(
+        struct=single_point.struct,
+        ensemble="npt-mtk-masked",
+        ensemble_kwargs={"mask": (0, 1, 0)},
+        log_kwargs={"filename": log_file},
+    )
+
+    expected_mask = [False, True, False]
+    assert np.array_equal(npt.dyn.mask, expected_mask)
+
+
 def test_invalid_struct():
     """Test setting invalid structure."""
     single_point = SinglePoint(
