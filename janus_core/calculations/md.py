@@ -2399,8 +2399,8 @@ class NPT_MTK(MolecularDynamics):  # noqa: N801 (invalid-class-name)
             ase_npt_mtk = MaskedMTKNPT
         else:
             raise ValueError(
-                "Ensemble NPT_MTK can only be 'npt-mtk-iso' or 'npt-mtk-aniso' or 'npt-mtk-masked'."
-                f"Not {ensemble}"
+                "Ensemble NPT_MTK can only be 'npt-mtk-iso' or 'npt-mtk-aniso' or"
+                f"'npt-mtk-masked'. Not {ensemble}"
             )
 
         self.pressure = pressure
