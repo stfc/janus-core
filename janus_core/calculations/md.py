@@ -2355,7 +2355,7 @@ class NPT_MTK(MolecularDynamics):  # noqa: N801 (invalid-class-name)
         **kwargs,
     ) -> None:
         """
-        Initialise dynamics for isotropic NPT simulation.
+        Initialise dynamics for isotropic, anisotropic and masked NPT simulations.
 
         Parameters
         ----------
