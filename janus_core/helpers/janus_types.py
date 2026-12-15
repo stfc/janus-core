@@ -150,6 +150,7 @@ Ensembles = Literal[
     "npt-mtk",
     "npt-mtk-iso",
     "npt-mtk-aniso",
+    "npt-mtk-masked",
 ]
 Properties = Literal["energy", "stress", "forces", "hessian"]
 PhononCalcs = Literal["bands", "dos", "pdos", "qpoints", "thermal"]

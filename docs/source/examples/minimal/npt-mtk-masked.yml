@@ -1,0 +1,6 @@
+arch: mace_mp
+
+ensemble: npt-mtk-masked
+ensemble_kwargs:
+  mask: [0, 1, 0]
+struct: "tests/data/NaCl.cif"

@@ -19,7 +19,7 @@ from ase.io import read
 from ase.md.bussi import Bussi
 from ase.md.langevin import Langevin
 from ase.md.melchionna import MelchionnaNPT
-from ase.md.nose_hoover_chain import MTKNPT, IsotropicMTKNPT
+from ase.md.nose_hoover_chain import MTKNPT, IsotropicMTKNPT, MaskedMTKNPT
 from ase.md.velocitydistribution import (
     MaxwellBoltzmannDistribution,
     Stationary,
@@ -2355,7 +2355,7 @@ class NPT_MTK(MolecularDynamics):  # noqa: N801 (invalid-class-name)
         **kwargs,
     ) -> None:
         """
-        Initialise dynamics for isotropic NPT simulation.
+        Initialise dynamics for isotropic, anisotropic and masked NPT simulations.
 
         Parameters
         ----------
@@ -2395,10 +2395,12 @@ class NPT_MTK(MolecularDynamics):  # noqa: N801 (invalid-class-name)
             ase_npt_mtk = IsotropicMTKNPT
         elif ensemble == "npt-mtk-aniso":
             ase_npt_mtk = MTKNPT
+        elif ensemble == "npt-mtk-masked":
+            ase_npt_mtk = MaskedMTKNPT
         else:
             raise ValueError(
-                "Ensemble NPT_MTK can only be 'npt-mtk-iso' or 'npt-mtk-aniso."
-                f"Not {ensemble}"
+                "Ensemble NPT_MTK can only be 'npt-mtk-iso', 'npt-mtk-aniso' or "
+                f"'npt-mtk-masked'. Not {ensemble}"
             )
 
         self.pressure = pressure
