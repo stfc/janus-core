@@ -59,7 +59,7 @@ should be set to use these models.
 
 .. note::
 
-    ``orb`` and ``mattersim`` are not currently compatible with Windows
+    ``orb``, ``mattersim``, and ``nep`` are not currently compatible with Windows
     natively, but can be installed and run via Windows Subsystem for Linux.
 
 

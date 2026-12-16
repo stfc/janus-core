@@ -170,5 +170,5 @@ MLIPs with limited OS support
 -----------------------------
 
 Several MLIP packages have limited support on Windows. We are currently unable to
-support ``orb`` or ``mattersim`` as ``extras`` on Windows, so they must be installed
+support ``orb``, ``mattersim``, or ``nep`` as ``extras`` on Windows, so they must be installed
 manually.
