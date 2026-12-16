@@ -56,6 +56,7 @@ def _set_model(
         "model_name",
         "checkpoint_path",
         "predict_unit",
+        "model_filename",
     }
     present = kwargs.keys() & model_kwargs
 
@@ -472,6 +473,27 @@ def choose_calculator(
                 predict_unit=predict_unit,
                 **kwargs,
             )
+
+        case "nep":
+            from calorine import __version__
+            from calorine.calculators import CPUNEP, GPUNEP
+
+            # No default `model`
+            if model is None:
+                raise ValueError(
+                    f"Please specify `model`, as there is no default model for {arch}"
+                )
+
+            model = str(model)
+
+            if device == "cpu":
+                calculator = CPUNEP(model_filename=model, **kwargs)
+            elif device == "cuda":
+                calculator = GPUNEP(model_filename=model, **kwargs)
+            else:
+                raise ValueError(
+                    f"`device` must be 'cpu' or 'cuda' for {arch=}, got {device!r}"
+                )
 
         case _:
             raise ValueError(

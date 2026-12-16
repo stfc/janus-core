@@ -22,6 +22,7 @@ DPA3_PATH = MODEL_PATH / "extra" / "DPA-3.3-1M.pt"
 
 DPA4_MODEL = "DPA4-Nano-OMat24-v20260805"
 MACE_PATH = MODEL_PATH / "mace_mp_small.model"
+NEP_PATH = MODEL_PATH / "nep_nacl.txt"
 NEQUIP_PATH = MODEL_PATH / "toluene.nequip.pth"
 PET_MAD_CHECKPOINT = (
     "https://huggingface.co/lab-cosmo/upet/resolve/main/models/pet-mad-s-v1.1.0.ckpt"
@@ -109,6 +110,13 @@ def test_potential_energy(struct, expected, properties, prop_key, calc_kwargs, i
             {"model": MACE_POLAR_MODEL},
         ),
         ("mattersim", "cpu", -27.06208038330078, "NaCl.cif", {}),
+        (
+            "nep",
+            "cpu",
+            -26.9999998827916,
+            "NaCl.cif",
+            {"model": NEP_PATH},
+        ),
         (
             "nequip",
             "cpu",

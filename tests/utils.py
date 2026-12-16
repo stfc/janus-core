@@ -139,6 +139,8 @@ def skip_extras(arch: str):
             pytest.importorskip("mace")
         case "mattersim":
             pytest.importorskip("mattersim")
+        case "nep":
+            pytest.importorskip("calorine")
         case "nequip":
             pytest.importorskip("nequip")
         case "orb":

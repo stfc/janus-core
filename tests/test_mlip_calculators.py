@@ -30,6 +30,8 @@ DPA3_PATH = MODEL_PATH / "extra" / "DPA-3.3-1M.pt"
 
 DPA4_MODEL = "DPA4-Nano-OMat24-v20260805"
 
+NEP_PATH = MODEL_PATH / "nep_nacl.txt"
+
 NEQUIP_PATH = MODEL_PATH / "toluene.nequip.pth"
 
 ORB_WEIGHTS_PATH = MODEL_PATH / "orb-d3-xs-v2-20241011.ckpt"
@@ -100,6 +102,9 @@ MACE_POLAR_MODEL = "polar-1-s"
         ("mace_polar", "cpu", {"model": MACE_POLAR_MODEL}),
         ("mattersim", "cpu", {}),
         ("mattersim", "cpu", {"model": "mattersim-v1.0.0-1m"}),
+        ("nep", "cpu", {"model": NEP_PATH}),
+        ("nep", "cpu", {"model_filename": NEP_PATH}),
+        ("nep", "cuda", {"model": NEP_PATH}),
         ("nequip", "cpu", {"model": NEQUIP_PATH}),
         ("orb", "cpu", {}),
         ("orb", "cpu", {"model": ORB_MODEL, "atoms_adapter": ORB_ADAPTER}),
@@ -166,6 +171,8 @@ def test_dpa3_deprecated():
         ("mace_off", "/invalid/path"),
         ("mace_polar", "/invalid/path"),
         ("mattersim", "/invalid/path"),
+        ("nep", "/invalid/path"),
+        ("nep", None),
         ("nequip", "/invalid/path"),
         ("orb", "/invalid/path"),
         ("upet", "/invalid/path"),
@@ -176,7 +183,9 @@ def test_dpa3_deprecated():
 def test_invalid_model(arch, model):
     """Test error raised for invalid model."""
     skip_extras(arch)
-    with pytest.raises((ValueError, RuntimeError, KeyError, AssertionError)):
+    with pytest.raises(
+        (ValueError, RuntimeError, KeyError, AssertionError, FileNotFoundError)
+    ):
         choose_calculator(arch=arch, model=model)
 
 
@@ -185,6 +194,13 @@ def test_invalid_device(arch):
     """Test error raised if invalid device is specified."""
     with pytest.raises(ValueError):
         choose_calculator(arch=arch, device="invalid")
+
+
+def test_nep_unsupported_device():
+    """Test error raised if unsupported device is specified for nep."""
+    skip_extras("nep")
+    with pytest.raises(ValueError, match="`device` must be 'cpu' or 'cuda'"):
+        choose_calculator(arch="nep", model=NEP_PATH, device="mps")
 
 
 def test_d3():
@@ -221,6 +237,7 @@ def test_d3_manual():
             "model": "mattersim-v1.0.0-1m",
             "path": "mattersim-v1.0.0-1m",
         },
+        {"arch": "nep", "model": NEP_PATH, "model_filename": NEP_PATH},
         {"arch": "nequip", "model": NEQUIP_PATH, "path": NEQUIP_PATH},
         {"arch": "orb", "model": ORB_MODEL, "path": ORB_MODEL},
         {
