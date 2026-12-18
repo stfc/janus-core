@@ -42,7 +42,7 @@ jobs:
         run: |
           uv sync --extra fairchem --extra sevennet --extra nequip
           uv pip install --reinstall pynvml
-          uv pip install "fairchem-core[torch-extras]" --no-build-isolation
+          uv pip install "fairchem-core[torch-extras]==2.24.0" --no-build-isolation
 
       - name: Run test suite for updated e3nn dependencies
         env:
